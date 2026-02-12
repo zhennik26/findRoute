@@ -1,0 +1,10 @@
+spring:
+  application:
+    name: find
+  web:
+    error:
+      include-message: always
+clients:
+  countries:
+    base-url: https://raw.githubusercontent.com
+    path: /mledoze/countries/master/countries.json
