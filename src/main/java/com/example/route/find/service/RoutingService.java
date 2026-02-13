@@ -13,6 +13,7 @@ import java.util.*;
 @RequiredArgsConstructor
 public class RoutingService {
 
+    public static final String TRYING_TO_ESCAPE_OR_REACH_COUNTRY_WITH_NO_BORDERS_MESSAGE = "Trying to escape or reach country with no borders";
     private final CountryCache countryCache;
 
     public List<String> findRoute(String start, String end) {
@@ -21,7 +22,7 @@ public class RoutingService {
         }
         if (countryCache.getBorders(start).isEmpty() || countryCache.getBorders(end).isEmpty()) {
             log.info("No borders found");
-            throw new RouteFromNoBorderCountryException("Trying to escape or reach country with no borders");
+            throw new RouteFromNoBorderCountryException(TRYING_TO_ESCAPE_OR_REACH_COUNTRY_WITH_NO_BORDERS_MESSAGE);
         }
         return bfs(start, end);
     }
