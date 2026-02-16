@@ -27,7 +27,6 @@ public class CountriesClient {
     }
 
     public List<CountriesResponseDTO> getCountries() {
-        // берём как строку, чтобы не зависеть от кривого content-type
         String body = restClient.get()
                 .retrieve()
                 .body(String.class);
